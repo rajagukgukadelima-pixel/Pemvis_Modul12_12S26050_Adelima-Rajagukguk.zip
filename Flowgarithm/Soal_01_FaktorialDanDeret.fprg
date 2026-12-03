@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Soal_01_FaktorialDanDeret"/>
+        <attribute name="authors" value="Adelima Rajagukguk"/>
+        <attribute name="about" value="Kalkulator Faktorial dan Jumlah Bilangan Genap Rekursif"/>
+        <attribute name="saved" value="2026-11-30 02:29:05 PM"/>
+        <attribute name="created" value="MTJTMjYwNTA7REVMOzIwMjYtMTEtMjc7MTA6MDA6MDAgQU07MQ=="/>
+        <attribute name="edited" value="MTJTMjYwNTA7REVMOzIwMjYtMTEtMjc7MTA6MDA6MDAgQU07MQ=="/>
+        <attribute name="edited" value="QWRlbGltYTtBREVMSU1BLVJHRzsyMDI2LTExLTMwOzAyOjI5OjA1IFBNOzI7MjgzMw=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="n" type="Integer" array="False" size=""/>
+            <declare name="hasilFaktorial" type="Integer" array="False" size=""/>
+            <declare name="hasilGenap" type="Integer" array="False" size=""/>
+            <output expression="&quot;KALKULATOR FAKTORIAL &amp; JUMLAH GENAP REKURSIF&quot;" newline="True"/>
+            <do expression="n &lt; 0">
+                <output expression="&quot;Masukkan nilai n (n&gt;=0:&quot;" newline="True"/>
+                <input variable="n"/>
+            </do>
+            <assign variable="hasilFaktorial" expression="faktorial(n)"/>
+            <assign variable="hasilGenap" expression="jumlahGenap(n)"/>
+            <output expression="&quot;Faktorial dari &quot; &amp; n &amp; &quot; (&quot; &amp; n &amp; &quot;!) = &quot; &amp; hasilFaktorial" newline="True"/>
+            <output expression="&quot;Jumlah bilangan genap 2 + 4 + ... hingga &quot; &amp; n &amp; &quot; = &quot; &amp; hasilGenap" newline="True"/>
+        </body>
+    </function>
+    <function name="faktorial" type="Integer" variable="hasil">
+        <parameters>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="hasil" type="Integer" array="False" size=""/>
+            <if expression="n &lt;= 1">
+                <then>
+                    <assign variable="hasil" expression="1"/>
+                </then>
+                <else>
+                    <assign variable="hasil" expression="n * faktorial(n-1)"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="jumlahGenap" type="Integer" variable="hasil">
+        <parameters>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="hasil" type="Integer" array="False" size=""/>
+            <if expression="n &lt;= 1">
+                <then>
+                    <assign variable="hasil" expression="0"/>
+                </then>
+                <else>
+                    <if expression="n % 2 != 0">
+                        <then>
+                            <assign variable="hasil" expression="jumlahGenap(n - 1)"/>
+                        </then>
+                        <else>
+                            <assign variable="hasil" expression="n + jumlahGenap(n - 2)"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

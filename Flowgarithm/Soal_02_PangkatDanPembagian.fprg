@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Soal_02_PangkatDanPembagian"/>
+        <attribute name="authors" value="Adelima Rajagukguk"/>
+        <attribute name="about" value="Pangkat Bulat dan Pembagian Bulat Rekursif tanpa operator / dan %"/>
+        <attribute name="saved" value="2026-11-30 02:39:56 PM"/>
+        <attribute name="created" value="MTJTMjYwNTA7REVMOzIwMjYtMTEtMjc7MTE6MDA6MDAgQU07MQ=="/>
+        <attribute name="edited" value="MTJTMjYwNTA7REVMOzIwMjYtMTEtMjc7MTE6MDA6MDAgQU07MQ=="/>
+        <attribute name="edited" value="QWRlbGltYTtBREVMSU1BLVJHRzsyMDI2LTExLTMwOzAyOjM5OjU2IFBNOzM7Mjg0MQ=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="x" type="Integer" array="False" size=""/>
+            <declare name="y" type="Integer" array="False" size=""/>
+            <declare name="a" type="Integer" array="False" size=""/>
+            <declare name="b" type="Integer" array="False" size=""/>
+            <declare name="hasilPangkat" type="Integer" array="False" size=""/>
+            <declare name="hasilBagi" type="Integer" array="False" size=""/>
+            <output expression="&quot;PANGKAT BULAT &amp; PEMBAGIAN REKURSIF&quot;" newline="True"/>
+            <output expression="&quot;Bagian 1: Pangkat (x pangkat y)&quot;" newline="True"/>
+            <output expression="&quot;Masukkan bilangan dasar x: &quot;" newline="False"/>
+            <input variable="x"/>
+            <do expression="y &lt; 0">
+                <output expression="&quot;Masukkan bilangan dasar y (y&gt;=0):&quot;" newline="True"/>
+                <input variable="y"/>
+            </do>
+            <assign variable="hasilPangkat" expression="hitungPangkat(x, y)"/>
+            <output expression="x &amp; &quot; pangkat &quot; &amp; y &amp; &quot; = &quot; &amp; hasilPangkat" newline="True"/>
+            <output expression="&quot;--- Bagian 2: Pembagian bulat (a DIV b) ---&quot;" newline="True"/>
+            <output expression="&quot;Masukkan bilangan yang dibagi a: &quot;" newline="False"/>
+            <input variable="a"/>
+            <do expression="b &lt;= 0">
+                <output expression="&quot;Masukkan pembagi b (b&gt;0):&quot;" newline="True"/>
+                <input variable="b"/>
+            </do>
+            <assign variable="hasilBagi" expression="bagiRekursif(a, b)"/>
+            <output expression="a &amp; &quot; DIV &quot; &amp; b &amp; &quot; = &quot; &amp; hasilBagi" newline="True"/>
+        </body>
+    </function>
+    <function name="bagiRekursif" type="Integer" variable="hasil">
+        <parameters>
+            <parameter name="a" type="Integer" array="False"/>
+            <parameter name="b" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="hasil" type="Integer" array="False" size=""/>
+            <if expression="a &lt; b">
+                <then>
+                    <assign variable="hasil" expression="0"/>
+                </then>
+                <else>
+                    <assign variable="hasil" expression="1 + bagiRekursif(a-b,b)"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="hitungPangkat" type="Integer" variable="hasil">
+        <parameters>
+            <parameter name="x" type="Integer" array="False"/>
+            <parameter name="y" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="hasil" type="Integer" array="False" size=""/>
+            <if expression="y == 0">
+                <then>
+                    <assign variable="hasil" expression="1"/>
+                </then>
+                <else>
+                    <assign variable="hasil" expression="x * hitungPangkat(x, y - 1)"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
